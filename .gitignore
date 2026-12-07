@@ -1,0 +1,7 @@
+# Secrets and local config
+.env
+.env.*
+
+# OS / sync cruft
+.DS_Store
+*.icloud
