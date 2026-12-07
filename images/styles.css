@@ -1,6 +1,102 @@
-:root {
+/* ==========================================================================
+   Theme colors
+   The accent is a darker green on light backgrounds and a lighter green on dark
+   ones, so text and links keep enough contrast in both. These selectors mirror
+   Pico's own so the values apply for the system setting and for the toggle.
+   ========================================================================== */
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
   --pico-primary: #1b5e42;
-  --pico-primary-hover: #2a8e60;
+  --pico-primary-background: #1b5e42;
+  --pico-primary-border: #1b5e42;
+  --pico-primary-underline: rgba(27, 94, 66, 0.5);
+  --pico-primary-hover: #124230;
+  --pico-primary-hover-background: #144a35;
+  --pico-primary-hover-border: #144a35;
+  --pico-primary-hover-underline: #124230;
+  --pico-primary-focus: rgba(27, 94, 66, 0.25);
+  --pico-primary-inverse: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --pico-primary: #5fcf9b;
+    --pico-primary-background: #5fcf9b;
+    --pico-primary-border: #5fcf9b;
+    --pico-primary-underline: rgba(95, 207, 155, 0.5);
+    --pico-primary-hover: #8be0b7;
+    --pico-primary-hover-background: #8be0b7;
+    --pico-primary-hover-border: #8be0b7;
+    --pico-primary-hover-underline: #8be0b7;
+    --pico-primary-focus: rgba(95, 207, 155, 0.25);
+    --pico-primary-inverse: #0b1f16;
+  }
+}
+
+[data-theme="dark"] {
+  --pico-primary: #5fcf9b;
+  --pico-primary-background: #5fcf9b;
+  --pico-primary-border: #5fcf9b;
+  --pico-primary-underline: rgba(95, 207, 155, 0.5);
+  --pico-primary-hover: #8be0b7;
+  --pico-primary-hover-background: #8be0b7;
+  --pico-primary-hover-border: #8be0b7;
+  --pico-primary-hover-underline: #8be0b7;
+  --pico-primary-focus: rgba(95, 207, 155, 0.25);
+  --pico-primary-inverse: #0b1f16;
+}
+
+/* === Base === */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+section {
+  scroll-margin-top: 4.5rem;
+}
+
+h1, h2 {
+  --pico-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+/* === Accessibility helpers === */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+/* === Icons === */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-lg {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 /* === Navigation === */
@@ -8,129 +104,155 @@ nav.top-nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 1rem 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.5rem;
+  background-color: color-mix(in srgb, var(--pico-background-color) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--pico-muted-border-color);
-  transition: padding 0.3s ease, font-size 0.3s ease;
+  transition: padding 0.25s ease, box-shadow 0.25s ease;
 }
 
 nav.top-nav.scrolled {
-  padding: 0.3rem 1.5rem;
-  font-size: 0.9rem;
-  background-color: var(--pico-background-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0.25rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-nav.top-nav ul li a {
-  transition: font-size 0.3s ease;
-}
-
-a.brand {
+nav.top-nav a.brand {
   text-decoration: none;
   font-weight: 700;
+}
+
+nav.top-nav ul:last-child a {
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+
+nav.top-nav ul:last-child a:hover,
+nav.top-nav ul:last-child a.active {
+  border-bottom-color: var(--pico-primary);
+}
+
+/* Light/dark toggle: shows the moon in light mode and the sun in dark mode */
+nav button.theme-toggle,
+nav button.theme-toggle:hover,
+nav button.theme-toggle:focus,
+nav button.theme-toggle:active {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  padding: 0.4rem;
+  line-height: 1;
   color: var(--pico-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  cursor: pointer;
 }
 
-/* === Nav Links === */
-nav ul li a {
-  color: #1b5e42 !important;
-  text-decoration-color: #1b5e42 !important;
+nav button.theme-toggle:hover,
+nav button.theme-toggle:focus-visible {
+  background: var(--pico-primary-focus);
 }
 
-nav ul li a:hover {
-  color: #2a8e60 !important;
-  text-decoration-color: #2a8e60 !important;
+.theme-toggle .icon-sun {
+  display: none;
 }
 
-/* === General Links === */
-a {
-  color: #1b5e42 !important;
-  text-decoration-color: #1b5e42 !important;
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
 }
 
-a:hover {
-  color: #2a8e60 !important;
-  text-decoration-color: #2a8e60 !important;
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: inline;
 }
 
-/* === Buttons === */
-button,
-[role="button"],
-a[role="button"] {
-  border-color: #1b5e42 !important;
-  color: #1b5e42 !important;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  :root:not([data-theme]) .theme-toggle .icon-sun {
+    display: inline;
+  }
 }
 
-button:hover,
-[role="button"]:hover,
-a[role="button"]:hover {
-  border-color: #2a8e60 !important;
-  color: #2a8e60 !important;
-  background-color: rgba(27, 94, 66, 0.1) !important;
-}
-
-button.outline,
-[role="button"].outline,
-a[role="button"].outline {
-  border-color: #1b5e42 !important;
-  color: #1b5e42 !important;
-}
-
-button.outline:hover,
-[role="button"].outline:hover,
-a[role="button"].outline:hover {
-  border-color: #2a8e60 !important;
-  color: #2a8e60 !important;
-  background-color: rgba(27, 94, 66, 0.1) !important;
-}
-
-/* === Hero Header === */
+/* === Hero === */
 #Jumbo {
-  padding: 3rem 0;
-  margin-bottom: 0;
+  padding: 3.5rem 0;
+  margin-bottom: 2rem;
+  color: #dfe9e3;
+  background: linear-gradient(135deg, #0b1a13 0%, #123828 100%);
 }
 
-.media-row {
+.hero {
   display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 2.5rem;
 }
 
 .profile-img {
-  width: 170px;
-  border-radius: 8px;
+  width: 180px;
+  height: 180px;
   flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--pico-primary);
 }
 
-/* === Section Nav Images === */
-.nav-images {
-  padding: 1rem 0;
-  background: var(--pico-card-background-color);
-  border-bottom: 1px solid var(--pico-muted-border-color);
-  margin-bottom: 2rem;
+#Jumbo h1 {
+  --pico-color: #fff;
+  color: #fff;
+  margin-bottom: 0.5rem;
 }
 
-.nav-images-grid {
+.tagline {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  color: #cfe0d6;
+}
+
+.about {
+  max-width: 60ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero-actions {
   display: flex;
-  justify-content: center;
-  gap: 2rem;
   flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
-.nav-img {
-  width: 200px;
-  max-width: 100%;
+.hero-actions [role="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
 }
 
-/* === Headings & Titles === */
-h1, h2, h3, h4, h5, h6 {
-  color: #1b5e42 !important;
+.featured {
+  margin: 0;
+  font-size: 0.95rem;
 }
 
-/* === Section Headings === */
+/* === Section headings === */
 section > h2 {
   text-align: center;
   padding: 2rem 0 1rem;
-  color: #1b5e42 !important;
+}
+
+section > h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: 0.6rem auto 0;
+  border-radius: 2px;
+  background: var(--pico-primary);
 }
 
 /* === Experience / Writing items === */
@@ -143,18 +265,27 @@ section > h2 {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.company-img {
-  width: 100px;
+.company-img,
+.writing-img {
   flex-shrink: 0;
+  object-fit: contain;
+  /* Logos get a light tile so they stay visible in dark mode */
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 12px;
 }
 
-.project-img {
+.company-img {
   width: 100px;
-  flex-shrink: 0;
 }
 
 .writing-img {
   width: 70px;
+}
+
+.project-img {
+  width: 100px;
   flex-shrink: 0;
 }
 
@@ -197,30 +328,45 @@ footer {
 
 footer h2 {
   text-align: center;
-  color: #1b5e42 !important;
   padding: 2rem 0 1rem;
 }
 
 .contact-icons {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
-.contact-icon {
-  width: 50px;
-  transition: transform 0.2s;
+.contact-icons a {
+  display: inline-flex;
+  padding: 0.8rem;
+  text-decoration: none;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 50%;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-.contact-icon:hover {
-  transform: scale(1.1);
+.contact-icons a:hover,
+.contact-icons a:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--pico-primary);
 }
 
 /* === Responsive === */
 @media (max-width: 768px) {
-  .media-row {
+  .hero {
     flex-direction: column;
+    text-align: center;
+  }
+
+  .about {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
   }
 
   .media-item {
@@ -229,10 +375,5 @@ footer h2 {
 
   .project-grid {
     grid-template-columns: 1fr;
-  }
-
-  .nav-images-grid {
-    flex-direction: column;
-    align-items: center;
   }
 }
