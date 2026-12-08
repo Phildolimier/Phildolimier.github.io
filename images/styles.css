@@ -265,23 +265,25 @@ section > h2::after {
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
+/* Logos and writing-sample icons share one square tile, whatever the source
+   image's shape. The light background keeps them visible in dark mode. */
 .company-img,
 .writing-img {
+  width: 100px;
+  height: 100px;
   flex-shrink: 0;
   object-fit: contain;
-  /* Logos get a light tile so they stay visible in dark mode */
   padding: 6px;
   background: #fff;
   border: 1px solid var(--pico-muted-border-color);
   border-radius: 12px;
 }
 
-.company-img {
-  width: 100px;
-}
-
-.writing-img {
-  width: 70px;
+/* The icon link wrapping a writing sample's image */
+.media-item > a {
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
 }
 
 /* Featured role (current job) gets an accent bar */
