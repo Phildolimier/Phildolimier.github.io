@@ -284,31 +284,110 @@ section > h2::after {
   width: 70px;
 }
 
-.project-img {
-  width: 100px;
-  flex-shrink: 0;
+/* Featured role (current job) gets an accent bar */
+.role-featured {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--pico-primary);
 }
 
-.circle {
-  border-radius: 50%;
+.role-bullets {
+  margin-bottom: 0.75rem;
 }
 
-/* === Small project grid === */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+.role-bullets li {
+  margin-bottom: 0.4rem;
+}
+
+/* Collapsible "Earlier experience" */
+details.earlier {
+  margin-top: 1rem;
+}
+
+details.earlier > summary {
+  font-weight: 600;
+  color: var(--pico-primary);
+}
+
+details.earlier > .media-item:first-of-type {
   margin-top: 1.5rem;
 }
 
-.project-grid article {
-  text-align: center;
-  padding: 1rem;
+details.earlier > .media-item:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 0;
 }
 
-.project-grid .project-img {
-  margin: 0 auto 0.75rem;
-  display: block;
+/* Technology chips (used by roles and projects) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  margin: 0;
+  padding: 0.1rem 0.65rem;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 999px;
+}
+
+/* === Project cards === */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.project-card.featured {
+  grid-column: 1 / -1;
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.project-head h4 {
+  margin-bottom: 0.1rem;
+}
+
+.project-head .dates {
+  margin-bottom: 0;
+}
+
+.project-img {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.project-card .project-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.project-card .chips {
+  margin-bottom: 1rem;
+}
+
+.project-card .chips:last-child {
+  margin-bottom: 0;
 }
 
 /* === Dates === */
@@ -371,9 +450,5 @@ footer h2 {
 
   .media-item {
     flex-direction: column;
-  }
-
-  .project-grid {
-    grid-template-columns: 1fr;
   }
 }
