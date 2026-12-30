@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="256" height="256">
+  <!-- Shelves app icon, full-bleed so the round project thumbnail crops to a clean circle -->
+  <rect width="16" height="16" fill="#2f6fed"/>
+  <g fill="#fff" transform="translate(8 8) scale(0.76) translate(-8 -8.375)">
+    <path d="M2.5 7h11v1.25h-11zM2.5 12.5h11v1.25h-11z"/>
+    <path fill-opacity="0.92" d="M3.5 3h1.6v4H3.5zM5.6 3.8h1.6V7H5.6zM8.6 4.6h3.2V7H8.6zM3.5 9.3h3v3.2h-3zM7.4 8.6H9v3.9H7.4zM9.5 9.6h2.3v2.9H9.5z"/>
+  </g>
+</svg>
